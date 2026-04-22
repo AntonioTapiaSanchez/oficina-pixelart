@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Oficina Pixelart",
+  "version": "0.9.5",
+  "identifier": "com.oficina.pixelart",
+  "build": {
+    "frontendDist": "http://localhost:4800",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build && node scripts/bundle-server.mjs"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Oficina Pixelart",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": [
+      "binaries/server.mjs",
+      "binaries/*-*.mjs",
+      "binaries/built-in-agents/**/*",
+      "binaries/node_modules/**/*",
+      "binaries/client-dist/**/*"
+    ],
+    "externalBin": [
+      "binaries/node"
+    ]
+  }
+}

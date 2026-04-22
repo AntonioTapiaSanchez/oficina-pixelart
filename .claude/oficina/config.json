@@ -1,0 +1,14 @@
+{
+  "projectName": "oficina-pixelart",
+  "createdAt": "2026-03-21T21:53:14.111Z",
+  "updatedAt": "2026-03-21T21:53:14.113Z",
+  "floors": [
+    {
+      "id": "PB",
+      "label": "LOBBY",
+      "color": "#2a2a35",
+      "agents": []
+    }
+  ],
+  "agentProfiles": {}
+}

@@ -1,0 +1,696 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+/* ===== LAYER 1: PRIMITIVES ===== */
+:root {
+  /* Neutral grays */
+  --gray-1: #0F0F11;
+  --gray-2: #19191B;
+  --gray-3: #222225;
+  --gray-4: #2C2C30;
+  --gray-5: #35353A;
+  --gray-6: #3E3E44;
+  --gray-7: #51515A;
+  --gray-8: #63636E;
+  --gray-9: #7E7E8A;
+  --gray-10: #9898A5;
+  --gray-11: #B0B0BB;
+  --gray-12: #EEEEF0;
+
+  /* Teal accent */
+  --teal-9: #2DD4BF;
+  --teal-10: #5EEAD4;
+  --teal-11: #99F6E4;
+
+  /* Warm tones */
+  --warm-1: #1a1a2e;
+  --warm-2: #2a2a3e;
+  --warm-3: #3a3a4a;
+  --warm-4: #4a4a5a;
+  --warm-5: #5a5a6a;
+  --warm-text-1: #e8dcc8;
+  --warm-text-2: #b8a88a;
+  --warm-text-3: #8b7355;
+  --warm-accent: #c67b5c;
+  --warm-accent-hover: #d68b6c;
+  --warm-accent-text: #e8a080;
+}
+
+/* ===== LAYER 2 + 3: SEMANTIC + COMPONENT TOKENS ===== */
+
+[data-theme="dark-minimal"] {
+  /* Backgrounds */
+  --color-bg-base: var(--gray-1);
+  --color-bg-subtle: var(--gray-2);
+  --color-bg-element: var(--gray-3);
+  --color-bg-element-hover: var(--gray-4);
+  --color-bg-element-active: var(--gray-5);
+
+  /* Borders */
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-default: rgba(255, 255, 255, 0.10);
+
+  /* Text */
+  --color-text-muted: var(--gray-8);
+  --color-text-secondary: var(--gray-11);
+  --color-text-primary: var(--gray-12);
+
+  /* Accent */
+  --color-accent: var(--teal-9);
+  --color-accent-hover: var(--teal-10);
+  --color-accent-text: var(--teal-11);
+
+  /* Status */
+  --color-success: #4ade80;
+  --color-error: #f87171;
+  --color-warning: #fbbf24;
+  --color-info: #60a5fa;
+
+  /* HTTP method colors */
+  --color-method-get: #4ade80;
+  --color-method-post: #60a5fa;
+  --color-method-put: #f59e0b;
+  --color-method-patch: #fbbf24;
+  --color-method-delete: #ef4444;
+  --color-method-options: #a78bfa;
+  --color-method-head: #94a3b8;
+
+  /* Typography */
+  --font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  --font-size-xs: 13px;
+  --font-size-sm: 14px;
+  --font-size-base: 15px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii + Border */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --border-width: 1px;
+
+  /* Component tokens */
+  --panel-bg: var(--color-bg-subtle);
+  --panel-border: var(--color-border-subtle);
+  --sidebar-bg: var(--color-bg-base);
+  --toolbar-bg: var(--color-bg-subtle);
+  --input-bg: var(--color-bg-element);
+  --input-border: var(--color-border-default);
+  --input-focus: var(--color-accent);
+  --button-bg: var(--color-bg-element);
+  --button-bg-hover: var(--color-bg-element-hover);
+  --button-text: var(--color-text-primary);
+}
+
+[data-theme="pixelart"] {
+  /* Backgrounds — Catppuccin Mocha */
+  --color-bg-base: #1e1e2e;
+  --color-bg-subtle: #181825;
+  --color-bg-element: #313244;
+  --color-bg-element-hover: #45475a;
+  --color-bg-element-active: #585b70;
+
+  /* Borders — nearly invisible, separation by surface color */
+  --color-border-subtle: rgba(255, 255, 255, 0.04);
+  --color-border-default: rgba(255, 255, 255, 0.06);
+
+  /* Text — off-white with blue tint */
+  --color-text-muted: #6c7086;
+  --color-text-secondary: #bac2de;
+  --color-text-primary: #cdd6f4;
+
+  /* Accent — lavender/mauve */
+  --color-accent: #cba6f7;
+  --color-accent-hover: #b4befe;
+  --color-accent-text: #cba6f7;
+
+  /* Status — soft, desaturated */
+  --color-success: #a6e3a1;
+  --color-error: #f38ba8;
+  --color-warning: #fab387;
+  --color-info: #89dceb;
+
+  /* HTTP method colors */
+  --color-method-get: #a6e3a1;
+  --color-method-post: #89dceb;
+  --color-method-put: #fab387;
+  --color-method-patch: #f9e2af;
+  --color-method-delete: #f38ba8;
+  --color-method-options: #cba6f7;
+  --color-method-head: #a6adc8;
+
+  /* Typography — clean monospace, same as dark-minimal for readability */
+  --font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  --font-size-xs: 13px;
+  --font-size-sm: 14px;
+  --font-size-base: 15px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii + Border */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --border-width: 0px;
+
+  /* Component tokens — borderless, separation by bg color */
+  --panel-bg: var(--color-bg-element);
+  --panel-border: transparent;
+  --sidebar-bg: var(--color-bg-subtle);
+  --toolbar-bg: var(--color-bg-subtle);
+  --input-bg: var(--color-bg-subtle);
+  --input-border: transparent;
+  --input-focus: var(--color-accent);
+  --button-bg: transparent;
+  --button-bg-hover: var(--color-bg-element);
+  --button-text: var(--color-text-secondary);
+}
+
+/* ===== GLOBAL RESETS ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  overflow: hidden;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== THEME TRANSITION ===== */
+.dm-panel, .dm-btn, .dm-input, .dm-badge, .dm-tab,
+body, .rpg-panel-brown, .rpg-inset-brown, .rpg-panel-beige {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ===== DARK-MINIMAL SCROLLBAR ===== */
+[data-theme="dark-minimal"] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+[data-theme="dark-minimal"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-theme="dark-minimal"] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+[data-theme="dark-minimal"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== PIXELART SCROLLBAR ===== */
+[data-theme="pixelart"] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+[data-theme="pixelart"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-theme="pixelart"] ::-webkit-scrollbar-thumb {
+  background: #45475a;
+}
+[data-theme="pixelart"] ::-webkit-scrollbar-thumb:hover {
+  background: #585b70;
+}
+
+/* ===== DARK-MINIMAL: RPG MESSAGE RENDERER OVERRIDES ===== */
+[data-theme="dark-minimal"] .rpg-table,
+[data-theme="dark-minimal"] .rpg-table-th,
+[data-theme="dark-minimal"] .rpg-table-td {
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-subtle);
+}
+[data-theme="dark-minimal"] .rpg-code-block {
+  background: var(--color-bg-element);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+}
+[data-theme="dark-minimal"] .rpg-inline-code {
+  background: var(--color-bg-element);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+}
+[data-theme="dark-minimal"] .rpg-heading,
+[data-theme="dark-minimal"] .rpg-paragraph,
+[data-theme="dark-minimal"] .rpg-list,
+[data-theme="dark-minimal"] .rpg-bold,
+[data-theme="dark-minimal"] .rpg-italic {
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+}
+[data-theme="dark-minimal"] .rpg-code-lang {
+  font-family: var(--font-family);
+  color: var(--color-text-muted);
+}
+[data-theme="dark-minimal"] .rpg-code-pre {
+  font-family: var(--font-family);
+}
+
+/* ===== AGENT AVATAR ANIMATIONS ===== */
+@keyframes avatar-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.5px); }
+}
+
+.avatar-breathe-active {
+  animation: avatar-breathe 4s ease-in-out infinite;
+}
+
+@keyframes avatar-walk-down {
+  0%   { background-position-x: 0px; }
+  25%  { background-position-x: -96px; }
+  50%  { background-position-x: -192px; }
+  75%  { background-position-x: -96px; }
+}
+
+@keyframes avatar-glow-working {
+  0%, 100% { box-shadow: 0 0 3px rgba(45, 212, 191, 0.15); }
+  50% { box-shadow: 0 0 6px rgba(45, 212, 191, 0.35); }
+}
+
+@keyframes avatar-glow-waiting {
+  0%, 100% { box-shadow: 0 0 3px rgba(255, 170, 0, 0.2); }
+  50% { box-shadow: 0 0 8px rgba(255, 170, 0, 0.4); }
+}
+
+@keyframes avatar-glow-success {
+  0% { box-shadow: 0 0 0 rgba(74, 222, 128, 0); }
+  50% { box-shadow: 0 0 8px rgba(74, 222, 128, 0.4); }
+  100% { box-shadow: 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+@keyframes avatar-glow-failure {
+  0% { box-shadow: 0 0 0 rgba(248, 113, 113, 0); }
+  50% { box-shadow: 0 0 8px rgba(248, 113, 113, 0.4); }
+  100% { box-shadow: 0 0 0 rgba(248, 113, 113, 0); }
+}
+
+/* ===== DARK-MINIMAL: CHAT CONTAINER OVERRIDES ===== */
+[data-theme="dark-minimal"] .rpg-chat-container {
+  background: var(--color-bg-base);
+}
+[data-theme="dark-minimal"] .rpg-header {
+  font-family: var(--font-family);
+}
+[data-theme="dark-minimal"] .rpg-header-name,
+[data-theme="dark-minimal"] .rpg-header-type {
+  font-family: var(--font-family);
+}
+[data-theme="dark-minimal"] .rpg-role-label {
+  font-family: var(--font-family);
+}
+[data-theme="dark-minimal"] .rpg-input-area textarea {
+  font-family: var(--font-family);
+}
+[data-theme="dark-minimal"] .rpg-streaming {
+  font-family: var(--font-family);
+  color: var(--color-text-secondary);
+}
+[data-theme="dark-minimal"] .rpg-empty-title,
+[data-theme="dark-minimal"] .rpg-empty-sub,
+[data-theme="dark-minimal"] .rpg-empty-project {
+  font-family: var(--font-family);
+}
+
+/* Mobile Layout */
+.mobile-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  max-width: 100vw;
+}
+
+.mobile-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+.mobile-tab-bar {
+  display: flex;
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-subtle);
+  padding: 4px 0;
+  flex-shrink: 0;
+}
+
+.mobile-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 2px;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  min-width: 0;
+}
+
+.mobile-tab.active {
+  color: var(--color-accent);
+}
+
+.mobile-tab svg {
+  flex-shrink: 0;
+}
+
+.mobile-tab-label {
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.mobile-agent-list,
+.mobile-office-list {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-agent-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--color-bg-element);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.mobile-back-btn {
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family);
+}
+
+/* ===== REMOTE LOGIN SCREEN ===== */
+.remote-login-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+}
+
+.remote-login-card {
+  text-align: center;
+  padding: 2rem;
+  border-radius: 8px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-default);
+  max-width: 400px;
+  width: 90%;
+}
+
+.otp-input-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 1.5rem 0;
+}
+
+.otp-separator {
+  font-size: 1.5rem;
+  margin: 0 4px;
+  color: var(--color-text-secondary);
+}
+
+.otp-input {
+  width: 40px;
+  height: 48px;
+  text-align: center;
+  font-size: 1.25rem;
+  font-family: var(--font-family);
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+}
+
+.otp-input:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.login-error {
+  color: var(--color-error);
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.login-hint {
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* ===== REMOTE SESSION BANNER ===== */
+.remote-session-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 4px 12px;
+  background: var(--color-accent);
+  color: var(--color-bg-base);
+  font-size: 0.8rem;
+  font-family: var(--font-family);
+}
+
+.remote-logout-btn {
+  background: none;
+  border: 1px solid currentColor;
+  color: inherit;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-family);
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 767px) {
+  /* Chat container */
+  .rpg-chat-container {
+    max-width: 100vw;
+    overflow-x: hidden;
+    padding: 4px;
+  }
+
+  /* Messages must wrap */
+  .rpg-messages {
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .rpg-msg-user,
+  .rpg-msg-assistant {
+    max-width: 100%;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .rpg-msg-assistant pre {
+    overflow-x: auto;
+    max-width: calc(100vw - 32px);
+  }
+
+  /* Input area: stack vertically */
+  .rpg-input-area {
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  /* Main row: textarea + action buttons */
+  .rpg-input-area > div:has(> .rpg-input-wrapper),
+  .rpg-input-area > div[style*="flex: 1"][style*="flex-direction: column"] {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .rpg-input-wrapper {
+    min-width: 0;
+  }
+
+  .rpg-input-wrapper textarea {
+    min-height: 36px;
+    font-size: var(--font-size-sm);
+  }
+
+  /* Control buttons: horizontal scroll row */
+  .chat-control-buttons {
+    order: 1;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+
+  /* Code blocks */
+  .rpg-code-block {
+    max-width: calc(100vw - 32px);
+    overflow-x: auto;
+  }
+
+  .rpg-code-pre {
+    font-size: 12px;
+  }
+
+  /* Tool outputs */
+  .rpg-msg-tool {
+    word-break: break-all;
+  }
+}
+
+/* ===== Remote Access Panel ===== */
+
+.remote-access-panel {
+  padding: 12px 0;
+  border-top: 1px solid var(--border-primary);
+  margin-top: 12px;
+  text-align: left;
+}
+
+.remote-access-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.remote-code-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.remote-code {
+  font-family: var(--font-family);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent-primary);
+}
+
+.remote-sessions {
+  margin-top: 12px;
+}
+
+.remote-sessions-header {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.remote-session-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.remote-session-device {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.remote-session-meta {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  display: block;
+}
+
+.remote-revoke-all {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 0.75rem;
+}
+
+.remote-session-alert {
+  background: var(--status-warning-bg, rgba(234, 179, 8, 0.1));
+  border: 1px solid var(--status-warning, #eab308);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

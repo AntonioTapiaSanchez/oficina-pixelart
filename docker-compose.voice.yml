@@ -1,0 +1,17 @@
+services:
+  chatterbox:
+    image: travisvn/chatterbox-tts-api:latest
+    ports:
+      - "4123:8000"
+    volumes:
+      - ./server/voices:/app/voices
+    environment:
+      - MODEL_TYPE=multilingual
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

@@ -1,0 +1,14 @@
+{
+  "pairs": [
+    { "a": "Viste el ultimo deploy?", "b": "Si, paso todo verde!" },
+    { "a": "Necesito cafe", "b": "Yo tambien..." },
+    { "a": "Que estas leyendo?", "b": "La documentacion" },
+    { "a": "Listo para el sprint?", "b": "Siempre listo!" },
+    { "a": "Encontraste el bug?", "b": "Era un typo..." },
+    { "a": "Como va el refactor?", "b": "Casi termino" },
+    { "a": "Hora del almuerzo?", "b": "Dale, vamos!" },
+    { "a": "Revisaste los tests?", "b": "Todos en verde" },
+    { "a": "Me prestas tu cargador?", "b": "Si, toma" },
+    { "a": "Que musica escuchas?", "b": "Lo-fi beats" }
+  ]
+}
